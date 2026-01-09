@@ -610,19 +610,22 @@ Tone: Optimistic but realistic</textarea>
 
         <div id="waitlist" class="waitlist-form">
             <h3>🚀 Join the Early Access Waitlist</h3>
-            <form id="earlyAccessForm">
+            <form name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="waitlist">
+                <p style="display:none;"><label>Don't fill this out: <input name="bot-field" /></label></p>
+                
                 <div class="form-group">
-                    <input type="text" id="name" placeholder="Your Name" required>
+                    <input type="text" name="name" placeholder="Your Name" required>
                 </div>
                 <div class="form-group">
-                    <input type="email" id="email" placeholder="Your Email" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
                 </div>
                 <div class="form-group">
-                    <input type="text" id="threads" placeholder="Your Threads Username (optional)">
+                    <input type="text" name="threads_username" placeholder="Your Threads Username (optional)">
                 </div>
                 <button type="submit" class="submit-button">Secure My Early Access 🎯</button>
             </form>
-            <div class="success-message" id="successMessage">
+            <div id="successMessage" class="success-message">
                 ✅ You're on the list! Check your email for next steps. Welcome to the future of Threads. 🧵⚡
             </div>
         </div>
@@ -642,34 +645,7 @@ Tone: Optimistic but realistic</textarea>
             document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' });
         }
 
-        document.getElementById('earlyAccessForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const threads = document.getElementById('threads').value;
-            
-            // Store data (in real implementation, this would go to your backend)
-            const waitlistData = {
-                name: name,
-                email: email,
-                threads: threads,
-                timestamp: new Date().toISOString()
-            };
-            
-            console.log('Waitlist signup:', waitlistData);
-            
-            // Show success message
-            document.getElementById('earlyAccessForm').style.display = 'none';
-            document.getElementById('successMessage').style.display = 'block';
-            
-            // In production: Send to Zapier webhook or your backend
-            // await fetch('YOUR_WEBHOOK_URL', {
-            //     method: 'POST',
-            //     headers: { 'Content-Type': 'application/json' },
-            //     body: JSON.stringify(waitlistData)
-            // });
-        });
+
 
         // Animate stats on scroll
         const observer = new IntersectionObserver((entries) => {
